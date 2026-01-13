@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Mini app</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+  <style>
+    body {
+      background: linear-gradient(360deg, #00eef2,#0017aa);
+      min-height: 100vh;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #tapper {
+      height: 250px;
+      width: 250px;
+      border-radius: 50%;
+      transition: 0.2s ease;
+    }
+
+    #tapper:active {
+      transform: scale(0.9);
+    }
+
+    #points {
+      color: white;
+      font-size: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    #greet {
+      color: white;
+      font-size: 20px;
+      text-align: left;
+    }
+
+    #points img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .floating {
+      position: absolute;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      pointer-events: none;
+      animation: floatUp 2s ease-out forwards;
+      text-shadow:
+    0 0 6px #000,
+    0 0 12px rgba(0,0,0,0.8);
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="greet"></h1>
+
+  <p id="points">
+    <img src="coin.png">
+    <span id="scoreText">0</span>
+  </p>
+
+  <img src="logo.png" id="tapper" onclick="addPoints(event)">
+
+  <script>
+    const user = window.Telegram?.WebApp?.initDataUnsafe || {};
+    const scoreText = document.getElementById("scoreText");
+    const greet = document.getElementById("greet");
+
+    let score = 0;
+
+    function addPoints(e) {
+      score += 10;
+      scoreText.innerText = score;
+
+      const plus = document.createElement("div");
+      plus.className = "floating";
+      plus.innerText = "+10";
+
+      plus.style.left = e.clientX + "px";
+      plus.style.top = e.clientY + "px";
+
+      document.body.appendChild(plus);
+
+      setTimeout(() => plus.remove(), 2000);
+    }
+
+    const firstName = user.firstName || "Player";
+    const lastName = user.lastName || "";
+
+    greet.innerText =
+      `Hi, ${firstName} ${lastName}.`;
+  </script>
+
+</body>
+</html>
